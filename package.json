@@ -1,0 +1,62 @@
+{
+	"name": "@atomsell/n8n-nodes-atomsell",
+	"version": "1.0.0",
+	"description": "n8n community nodes for AtomSell: LinkedIn outreach, search and messaging from your workflows",
+	"license": "MIT",
+	"homepage": "https://atomsell.ai",
+	"keywords": [
+		"n8n-community-node-package",
+		"atomsell",
+		"linkedin",
+		"sales-navigator",
+		"sales",
+		"outreach"
+	],
+	"author": {
+		"name": "AtomSell",
+		"email": "atomsell.ai@gmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/atomsell/n8n-nodes-atomsell.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "n8n-node build && node --test 'test/**/*.test.mjs'"
+	},
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/AtomSellApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/AtomSell/AtomSell.node.js",
+			"dist/nodes/AtomSell/AtomSellTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.58.5",
+		"ajv": "8.20.0",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "21.1.3",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"packageManager": "pnpm@12.12.1"
+}

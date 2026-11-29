@@ -1,0 +1,21 @@
+{
+	"node": "@atomsell/n8n-nodes-atomsell.atomSellTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Sales",
+		"Communication"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://docs.atomsell.ai/?utm_source=n8n&utm_medium=node&utm_content=credential_docs"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://docs.atomsell.ai/?utm_source=n8n&utm_medium=node&utm_content=trigger_docs"
+			}
+		]
+	}
+}
