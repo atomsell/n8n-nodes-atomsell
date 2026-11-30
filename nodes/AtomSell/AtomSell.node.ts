@@ -53,16 +53,18 @@ function requireValues(
 	operation: string,
 	itemIndex: number,
 ): void {
-	const shown = (property: INodeProperties) =>
-		Object.entries(property.displayOptions?.show ?? {}).every(([name, values]) =>
-			(values as unknown[]).includes(
-				name === 'resource'
-					? resource
-					: name === 'operation'
-						? operation
-						: this.getNodeParameter(name, itemIndex, undefined),
-			),
+	const shown = (property: INodeProperties) => {
+		const { resource: resources, operation: operations, ...others } =
+			property.displayOptions?.show ?? {};
+
+		return (
+			(!resources || resources.includes(resource)) &&
+			(!operations || operations.includes(operation)) &&
+			Object.entries(others).every(([name, values]) =>
+				(values as unknown[]).includes(this.getNodeParameter(name, itemIndex, null)),
+			)
 		);
+	};
 
 	for (const property of linkedIn.description) {
 		if (!property.required || property.type !== 'string' || !shown(property)) continue;
